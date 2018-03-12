@@ -1,27 +1,27 @@
 Fuyuzhen Peng
 
-# **Part A. Revisiting Blink**
+# Part A. Revisiting Blink
 # 1. Blinking LEDs with Arduino
-## a. What line(s) of code do you need to change to make the LED blink (like, at all)?
+### a. What line(s) of code do you need to change to make the LED blink (like, at all)?
 ```c++ 
     digitalWrite(LED_BUILTIN, HIGH);
     digitalWrite(LED_BUILTIN, LOW);
 ```
-## b. What line(s) of code do you need to change to change the rate of blinking?
+### b. What line(s) of code do you need to change to change the rate of blinking?
 ```c++ 
     delay(1000);
 ```
-## c. What circuit element would you want to add to protect the board and external LED?
+### c. What circuit element would you want to add to protect the board and external LED?
 
 I’d want to add a resistor to protect other elements.
 
 # 2. Digitally toggle LEDs on and off using the Arduino
-## a. Which lines do you need to modify to correspond with your button and LED pins?
+### a. Which lines do you need to modify to correspond with your button and LED pins?
 ```c++
     const int buttonPin = 2;
     const int ledPin =  9;
 ```
-## b. Modify the code or the circuit so that the LED lights only while the button is depressed. Include your code in your lab write-up.
+### b. Modify the code or the circuit so that the LED lights only while the button is depressed. Include your code in your lab write-up.
 
 ![Circuit Diagram](https://d2mxuefqeaa7sj.cloudfront.net/s_56F1DCBDAF5B1B2E45C806A712F82D1253425ED299AF38F93612A28C8F37A213_1520480758241_LEDandButton_schem.png)
 ```c++
@@ -51,11 +51,11 @@ I’d want to add a resistor to protect other elements.
     }
 ```
 # 3. Fading LEDs on and off using Arduino
-## a. Which line(s) of code do you need to modify to correspond with your LED pin?
+### a. Which line(s) of code do you need to modify to correspond with your LED pin?
 ```c++   
- int led = 9;           // the PWM pin the LED is attached to
+    int led = 9;           // the PWM pin the LED is attached to
 ```
-## b. How would you change the rate of fading?
+### b. How would you change the rate of fading?
 
 There are 2 places in the code where I can make changes to adjust the rate of fading, they are the `fadeAmount` as well as `delay`.
 
@@ -64,9 +64,9 @@ There are 2 places in the code where I can make changes to adjust the rate of fa
     // and
     delay(30); // wait for 30 milliseconds to see the dimming effect
 ```
-# **Part B. Advanced Inputs**
+# Part B. Advanced Inputs
 # 1. Potentiometer
-## a. Post a copy of your new code in your lab write-up.
+### a. Post a copy of your new code in your lab write-up.
 ```c++ 
     int sensorPin = A0;    // select the input pin for the potentiometer
     int ledPin = 9;      // select the pin for the LED
@@ -87,17 +87,17 @@ There are 2 places in the code where I can make changes to adjust the rate of fa
     }
 ```
 # 2. Force Sensitive Sensor
-## a. What resistance values do you see from your force sensor?
+### a. What resistance values do you see from your force sensor?
 
 When no force is applied, the LED had 0 brightness, and the sensor value read 0, indicating the resistance is infinity; when enough force is applied, sensor value read ~1000.
 
-## b. What kind of relationship does the resistance have as a function of the force applied?
+### b. What kind of relationship does the resistance have as a function of the force applied?
 
 It’s not linear. $$$$**Δ**resistance is sensitive to **Δ**force small amount of force is applied, but it's not very sensitive to **Δ**force when force is strong.
 
 ![](https://d2mxuefqeaa7sj.cloudfront.net/s_56F1DCBDAF5B1B2E45C806A712F82D1253425ED299AF38F93612A28C8F37A213_1520567567519_graph.png)
 
-## c. Can you change the LED fading code values so that you get the full range of output voltages from using your FSR?
+### c. Can you change the LED fading code values so that you get the full range of output voltages from using your FSR?
 
 Yes. I noticed that when I try to apply a large amount of force, sensor value reaches ~1000. So by adjusting how brightness is calculated, I’m able to get the full range of voltages using the FSR.
 
@@ -125,24 +125,24 @@ Yes. I noticed that when I try to apply a large amount of force, sensor value re
       analogWrite(ledPin, brightness);
     }
 ```
-# **Part C. Writing to the LCD**
-## a. What voltage level do you need to power your display? 
+# Part C. Writing to the LCD
+### a. What voltage level do you need to power your display? 
 
 Voltage for powering the display - 5.0V
 
-## a2. What voltage level do you need to power the display backlight?
+### a2. What voltage level do you need to power the display backlight?
 
 Voltage for powering the backlight - 3.3V
 
-## b. What was one mistake you made when wiring up the display? How did you fix it?
+### b. What was one mistake you made when wiring up the display? How did you fix it?
 
 At first at started wiring up the LCD one pin after another without looking at the whole schematic, so it ended up leaving very no room for wiring up the last few pins. Then I re-do the whole wiring so that everything laid out nicely.
 
-## c. What line of code do you need to change to make it flash your name instead of "Hello World"?
+### c. What line of code do you need to change to make it flash your name instead of "Hello World"?
 ```c++ 
     lcd.print("Tom Peng");
 ```
-## d. Include a copy of your Lowly Multimeter code in your lab write-up.
+### d. Include a copy of your Lowly Multimeter code in your lab write-up.
 ```c++ 
     #include <LiquidCrystal.h>
     
@@ -167,7 +167,7 @@ At first at started wiring up the LCD one pin after another without looking at t
       }
     }
 ```
-## e. Include a copy of your FSR thumb wrestling code in your lab write-up.
+### e. Include a copy of your FSR thumb wrestling code in your lab write-up.
 ```c++ 
     #include <LiquidCrystal.h>
     
@@ -191,8 +191,8 @@ At first at started wiring up the LCD one pin after another without looking at t
       lcd.print(analogRead(fsrPin2));
     }
 ```
-# **Part D. Timer**
-## a. Make a short video showing how your timer works, and what happens when time is up!
+# Part D. Timer
+### a. Make a short video showing how your timer works, and what happens when time is up!
 
 I used the FSR as an input device to set the countdown value, depending on the amount of force applied. When time’s up, a LED will light up.
 
