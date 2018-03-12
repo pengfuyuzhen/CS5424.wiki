@@ -1,4 +1,3 @@
-# Lab #4
 Fuyuzhen Peng
 
 # **Part A. Revisiting Blink**
