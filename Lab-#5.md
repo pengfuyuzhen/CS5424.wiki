@@ -1,4 +1,3 @@
-# Lab #5
 Fuyuzhen Peng
 Partner: Yuxiang Zhu
 
