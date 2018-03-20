@@ -1,26 +1,27 @@
 Fuyuzhen Peng
+
 Partner: Yuxiang Zhu
 
 # **Part A. Writing to the Serial Monitor**
-## a. Based on the readings from the serial monitor, what is the range of the analog values being read?
+### a. Based on the readings from the serial monitor, what is the range of the analog values being read?
 
 From 0 to 1023.
 
-## b. How many bits of resolution does the analog to digital converter (ADC) on the Arduino have(hint: where might you look to find this sort of thing)? How many are you using with the range of values you're seeing?
+### b. How many bits of resolution does the analog to digital converter (ADC) on the Arduino have(hint: where might you look to find this sort of thing)? How many are you using with the range of values you're seeing?
 
 ADC has a 10-bit resolution.
 We’re using 10 bits.
 
 # **Part B. Voltage Varying Sensors**
-## **1. IR Distance Sensor**
-## a. Describe the voltage change over the sensing range of the sensor. A sketch of voltage vs. distance would work also. Does it match up with what you expect from the datasheet?
+### 1. IR Distance Sensor
+### a. Describe the voltage change over the sensing range of the sensor. A sketch of voltage vs. distance would work also. Does it match up with what you expect from the datasheet?
 ![](https://d2mxuefqeaa7sj.cloudfront.net/s_71F09F3ED4CBF15E4E41C930C07DF8B877C62FC00B8DAFF082C53D6B25FE84B8_1521138849794_Scannable+Document+2+on+Mar+15+2018+at+2_30_35+PM.jpg)
 
 
 It does match up well with the data sheet.
 
-## **2. Accelerometer**
-## a. Include your accelerometer read-out code in your write-up.
+### 2. Accelerometer
+### a. Include your accelerometer read-out code in your write-up.
 ![](https://d2mxuefqeaa7sj.cloudfront.net/s_71F09F3ED4CBF15E4E41C930C07DF8B877C62FC00B8DAFF082C53D6B25FE84B8_1521501402136_Screen+Shot+2018-03-19+at+7.14.59+PM.png)
 
 ----------
@@ -68,34 +69,34 @@ void printToSerialMonitor() {
 }
 ```
 # **Part C. Count/Time-Based Sensors**
-## **1. Rotary Encoder**
+### 1. Rotary Encoder
 ----------
 ![Circuit](https://d2mxuefqeaa7sj.cloudfront.net/s_71F09F3ED4CBF15E4E41C930C07DF8B877C62FC00B8DAFF082C53D6B25FE84B8_1521140015636_IMG_5330.jpg)
 ![Output](https://d2mxuefqeaa7sj.cloudfront.net/s_71F09F3ED4CBF15E4E41C930C07DF8B877C62FC00B8DAFF082C53D6B25FE84B8_1521140026323_Screen+Shot+2018-03-15+at+2.52.14+PM.png)
 
 # **Part D. Logging values to the EEPROM and reading them back**
-## **1. Design your logger**
-## a. Turn in a copy of your final state diagram.
+### **1. Design your logger**
+### a. Turn in a copy of your final state diagram.
 ![](https://d2mxuefqeaa7sj.cloudfront.net/s_71F09F3ED4CBF15E4E41C930C07DF8B877C62FC00B8DAFF082C53D6B25FE84B8_1521523028896_WechatIMG136.jpeg)
 
-## **2. Reading and writing values to the Arduino EEPROM**
-## a. How many byte-sized data samples can you store on the Atmega328?
+### **2. Reading and writing values to the Arduino EEPROM**
+### a. How many byte-sized data samples can you store on the Atmega328?
 
 1024.
 
-## b. How would you get your analog data from the ADC to be byte-sized?
+### b. How would you get your analog data from the ADC to be byte-sized?
 
 Since the analog data is between 0-1023, I can divide the data by 4. 
 
-## **4. Create your data logger!**
-## a. Use the lab camera or your own camera/cell phone to record and upload a short demo video of your logger in action.
+### **4. Create your data logger!**
+### a. Use the lab camera or your own camera/cell phone to record and upload a short demo video of your logger in action.
 
-We implemented a simplified version of a digital piano with 7 notes, and it also has playback ability. Here’s the circuit we’ve built.
+- [LINK TO VIDEO](https://drive.google.com/file/d/13jkuhC9q3ww2qvKpOJH0a8v9csyR3AVy/view?usp=sharing)
+
+We implemented a **digital piano** with 7 notes. It also has playback ability. Here’s the circuit we’ve built.
 
 ----------
 ![](https://d2mxuefqeaa7sj.cloudfront.net/s_71F09F3ED4CBF15E4E41C930C07DF8B877C62FC00B8DAFF082C53D6B25FE84B8_1521522964316_IMG_5359.JPG)
-
-- [**LINK TO DEMO VIDEO**](https://drive.google.com/file/d/13jkuhC9q3ww2qvKpOJH0a8v9csyR3AVy/view?usp=sharing)
 ----------
 ```c++
 #include <LiquidCrystal.h>
